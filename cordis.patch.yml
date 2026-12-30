@@ -3,16 +3,16 @@
 # since 0.1.5 it is optional - without it the plugin derives one state directory per profile, and an explicit stateDir wins.
 - insert:
     - id: dsh-superagent
-      name: '@reserendipity/dsh-superagent'
+      name: '@hunwenpinghao/dsh-superagent-dsh04'
     - id: dsh-superagent-github
-      name: '@reserendipity/dsh-superagent/github-watch'
+      name: '@hunwenpinghao/dsh-superagent-dsh04/github-watch'
     # Optional Feishu Source; requires configuring a bot CLI after enabling.
     - id: dsh-superagent-feishu
-      name: '@reserendipity/dsh-superagent/feishu-watch'
+      name: '@hunwenpinghao/dsh-superagent-dsh04/feishu-watch'
       disabled: true
     # Mode A Source: a local inbox directory whose files become tickets, so one GitHub account suffices. Enable it in a profile.
     - id: dsh-superagent-inbox
-      name: '@reserendipity/dsh-superagent/inbox-watch'
+      name: '@hunwenpinghao/dsh-superagent-dsh04/inbox-watch'
       disabled: true
     # The agent preset of every Executor Session (WORKER_PRESET in src/app/sessions.ts); the main Session has its own, below.
     # It is DSH's `standard` preset with only what a worker needs, and a shell whose foreground command moves to a background job

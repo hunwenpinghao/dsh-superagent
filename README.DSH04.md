@@ -1,6 +1,6 @@
-# dsh-superagent-dsh04 (0.3.0-dsh04.1)
+# @hunwenpinghao/dsh-superagent-dsh04 (0.4.0)
 
-基于 `@reserendipity/dsh-superagent@0.2.10` 的 dsh `0.4.0-rc.1` 适配版。保留原包名 `@reserendipity/dsh-superagent` 以便作为 profile 的 drop-in 替换，不改 dsh 本体。
+基于 `@reserendipity/dsh-superagent@0.2.10` 的 dsh `0.4.0-rc.1` 适配版。发布包名 `@hunwenpinghao/dsh-superagent-dsh04`，不改 dsh 本体；上游 MIT 许可与 NOTICE 完整保留。
 
 ## 为什么需要适配
 
@@ -29,13 +29,17 @@ node --test test/compat.test.mjs
 
 ## 在 dsh profile 中安装
 
-GitHub 托管安装（公开仓库，HTTPS 无需密钥）：
+npm 安装（推荐，dsh 0.4）：
 
 ```bash
-dsh plugin --profile web add https://github.com/hunwenpinghao/dsh-superagent-dsh04.git
-# 或锁定版本
-dsh plugin --profile web add https://github.com/hunwenpinghao/dsh-superagent-dsh04.git#v0.3.0-dsh04.1
-# 有 SSH key 时也可用 git@github.com:hunwenpinghao/dsh-superagent-dsh04.git
+dsh plugin --profile web add @hunwenpinghao/dsh-superagent-dsh04
+```
+
+GitHub 源安装（公开仓库，HTTPS 无需密钥）：
+
+```bash
+dsh plugin --profile web add https://github.com/hunwenpinghao/dsh-superagent-dsh04.git#v0.4.0
+# 有 SSH key 时也可用 git@github.com:hunwenpinghao/dsh-superagent-dsh04.git#v0.4.0
 ```
 
 本地目录 / tarball 直装：
@@ -43,10 +47,10 @@ dsh plugin --profile web add https://github.com/hunwenpinghao/dsh-superagent-dsh
 ```bash
 dsh plugin --profile web add file:/path/to/dsh-superagent-dsh04
 # 或先 npm pack，再安装 .tgz
-dsh plugin --profile web add file:/path/to/reserendipity-dsh-superagent-0.3.0-dsh04.1.tgz
+dsh plugin --profile web add file:/path/to/hunwenpinghao-dsh-superagent-dsh04-0.4.0.tgz
 ```
 
-若使用 dsh 0.4 的 `compatibility.json`，需为 `0.3.0-dsh04.1` 保留对应宿主版本条目（上游 `0.2.10` 条目可迁移）。
+若使用 dsh 0.4 的 `compatibility.json`，需为 `@hunwenpinghao/dsh-superagent-dsh04@0.4.0` 保留对应宿主版本条目（原 `@reserendipity/dsh-superagent` 条目需移除，避免 loader id 冲突）。
 
 启动参数二选一：
 

@@ -1,11 +1,11 @@
 {
-  "name": "@reserendipity/dsh-superagent",
+  "name": "@hunwenpinghao/dsh-superagent-dsh04",
   "author": {
-    "name": "ReSerendipity",
-    "url": "https://github.com/ReSerendipity"
+    "name": "hunwenpinghao",
+    "url": "https://github.com/hunwenpinghao"
   },
   "license": "MIT",
-  "version": "0.3.0-dsh04.1",
+  "version": "0.4.0",
   "publishConfig": {
     "access": "public",
     "registry": "https://registry.npmjs.org/"
@@ -107,7 +107,10 @@
     "dsh",
     "deepseek-harness",
     "super-agent",
+    "dsh-0.4",
     "github",
+    "inbox",
+    "feishu",
     "windows",
     "macos",
     "linux"
@@ -120,6 +123,10 @@
     {
       "name": "Check-mj (prior Windows port)",
       "url": "https://github.com/Check-mj"
+    },
+    {
+      "name": "ReSerendipity (upstream 0.2.10)",
+      "url": "https://github.com/ReSerendipity/dsh-superagent"
     }
   ],
   "dsh04Adaptation": {
@@ -127,6 +134,7 @@
     "upstreamVersion": "0.2.10",
     "targetDshVersion": "0.4.0-rc.1",
     "compatModule": "./lib/dsh04-compat.js",
-    "rebuild": "python3 scripts/build.py"
+    "rebuild": "python3 scripts/build.py",
+    "adaptedPackage": "@hunwenpinghao/dsh-superagent-dsh04"
   }
 }
