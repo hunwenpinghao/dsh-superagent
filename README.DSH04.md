@@ -1,8 +1,10 @@
-# @hunwenpinghao/dsh-superagent (0.4.1)
+# @hunwenpinghao/dsh-superagent (0.4.2)
 
 基于 `@reserendipity/dsh-superagent@0.2.10` 的 dsh `0.4.0-rc.1` 适配版。发布包名 `@hunwenpinghao/dsh-superagent`，不改 dsh 本体；上游 MIT 许可与 NOTICE 完整保留。
 
-`0.4.1` 修复前端模块 ID 仍为旧包名 `@reserendipity/dsh-superagent` 导致侧边栏「DSH-Superagent」面板不加载的问题；`lib/client.js` 已改由 `upstream/client.js` 重建，ID 与 `@hunwenpinghao/dsh-superagent` 对齐。
+`0.4.2` 修复前端模块 ID 仍为旧包名 `@reserendipity/dsh-superagent` 导致侧边栏「DSH-Superagent」面板不加载的问题；`lib/client.js` 已改由 `upstream/client.js` 重建，ID 与 `@hunwenpinghao/dsh-superagent` 对齐。
+
+`0.4.2` 新增可选 `DSH_SUPERAGENT_EXTRA_WORK_TOOLS` 环境变量（逗号分隔的工具名）：上游 `WORK_TOOLS` 为封闭白名单，会屏蔽工单执行器会话里的 MCP 工具；配置后可将指定 MCP 工具（如 `mcp__twin-agent__twin_status`）放行给 worker。默认空，行为与上游一致。
 
 本项目授权 [DSH Plugin](https://dsh-plugin.org/) 收录本仓库，并在该站展示插件信息。
 
@@ -56,8 +58,8 @@ dsh plugin --profile web add @hunwenpinghao/dsh-superagent
 GitHub 源安装（公开仓库，HTTPS 无需密钥）：
 
 ```bash
-dsh plugin --profile web add https://github.com/hunwenpinghao/dsh-superagent.git#v0.4.1
-# 有 SSH key 时也可用 git@github.com:hunwenpinghao/dsh-superagent.git#v0.4.1
+dsh plugin --profile web add https://github.com/hunwenpinghao/dsh-superagent.git#v0.4.2
+# 有 SSH key 时也可用 git@github.com:hunwenpinghao/dsh-superagent.git#v0.4.2
 ```
 
 本地目录 / tarball 直装：
@@ -65,10 +67,10 @@ dsh plugin --profile web add https://github.com/hunwenpinghao/dsh-superagent.git
 ```bash
 dsh plugin --profile web add file:/path/to/dsh-superagent
 # 或先 npm pack，再安装 .tgz
-dsh plugin --profile web add file:/path/to/hunwenpinghao-dsh-superagent-0.4.1.tgz
+dsh plugin --profile web add file:/path/to/hunwenpinghao-dsh-superagent-0.4.2.tgz
 ```
 
-若使用 dsh 0.4 的 `compatibility.json`，需为 `@hunwenpinghao/dsh-superagent@0.4.1` 保留对应宿主版本条目（原 `@reserendipity/dsh-superagent` 条目需移除，避免 loader id 冲突）。
+若使用 dsh 0.4 的 `compatibility.json`，需为 `@hunwenpinghao/dsh-superagent@0.4.2` 保留对应宿主版本条目（原 `@reserendipity/dsh-superagent` 条目需移除，避免 loader id 冲突）。
 
 启动参数二选一：
 

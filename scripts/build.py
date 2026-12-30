@@ -17,6 +17,7 @@ CLIENT_ID_NEW = '\tid: "@hunwenpinghao/dsh-superagent",'
 
 IMPORT_LINE = (
     'import { allowsTrustedManagementHost as _dsh04AllowsTrustedManagementHost, '
+    'extraWorkTools as _dsh04ExtraWorkTools, '
     'logBackgroundError as _dsh04LogBackgroundError, '
     'sameOrigin as _dsh04SameOrigin, '
     'subagentsOf as _dsh04SubagentsOf } from "./dsh04-compat.js";\n'
@@ -62,6 +63,9 @@ PKG_ROOT_NEW = (
     '_dsh04ManifestName === "@hunwenpinghao/dsh-superagent") return cached = directory;'
 )
 
+WORK_TOOLS_OLD = 'const allow = WORK_TOOLS.filter((name) => agent.ctx.tools.get(name, parent));'
+WORK_TOOLS_NEW = 'const allow = [...WORK_TOOLS, ..._dsh04ExtraWorkTools()].filter((name) => agent.ctx.tools.get(name, parent));'
+
 
 def apply_once(text: str, old: str, new: str, label: str) -> str:
     count = text.count(old)
@@ -78,6 +82,7 @@ def main() -> None:
     s = apply_once(s, CHECK_OLD, CHECK_NEW, "sameOrigin call")
     s = apply_once(s, BG_OLD, BG_NEW, "background error handler")
     s = apply_once(s, PKG_ROOT_OLD, PKG_ROOT_NEW, "packageRoot manifest name")
+    s = apply_once(s, WORK_TOOLS_OLD, WORK_TOOLS_NEW, "worker tools allow-list")
     if s.startswith(IMPORT_LINE):
         raise SystemExit("upstream/index.js already contains the compat import")
     s = IMPORT_LINE + s

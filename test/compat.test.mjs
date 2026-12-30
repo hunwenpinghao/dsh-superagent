@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   allowsTrustedManagementHost,
+  extraWorkTools,
   logBackgroundError,
   sameOrigin,
   subagentsOf,
@@ -93,4 +94,15 @@ test("logBackgroundError forwards AggregateError causes", () => {
   assert.equal(calls.length, 1);
   assert.equal(calls[0][0], "[superagent-bg-error]");
   assert.equal(calls[0][1].message, "boom");
+});
+
+test("extraWorkTools parses and deduplicates operator-admitted MCP tools", () => {
+  assert.deepEqual(extraWorkTools({}), []);
+  assert.deepEqual(
+    extraWorkTools({
+      DSH_SUPERAGENT_EXTRA_WORK_TOOLS:
+        " mcp__twin-agent__twin_status , mcp__twin-agent__twin_status, bad/tool; , mcp__twin-agent__ask_twin ",
+    }),
+    ["mcp__twin-agent__twin_status", "mcp__twin-agent__ask_twin"],
+  );
 });
