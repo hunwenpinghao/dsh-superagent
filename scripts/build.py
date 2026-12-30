@@ -1,0 +1,77 @@
+#!/usr/bin/env python3
+"""Rebuild lib/index.js for the dsh 0.4 adaptation from pristine upstream bundle.
+
+Usage: python3 scripts/build.py
+Source: upstream/index.js (verbatim @reserendipity/dsh-superagent@0.2.10)
+Output: lib/index.js
+"""
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SRC = ROOT / "upstream" / "index.js"
+DST = ROOT / "lib" / "index.js"
+
+IMPORT_LINE = (
+    'import { allowsTrustedManagementHost as _dsh04AllowsTrustedManagementHost, '
+    'logBackgroundError as _dsh04LogBackgroundError, '
+    'sameOrigin as _dsh04SameOrigin, '
+    'subagentsOf as _dsh04SubagentsOf } from "./dsh04-compat.js";\n'
+)
+
+SAME_ORIGIN = """function sameOrigin(req, port) {
+\tconst host = req.headers.host;
+\tif (host !== `127.0.0.1:${port}` && host !== `localhost:${port}`) return false;
+\treturn req.headers["x-orchestrator-request"] === "1" && (req.headers.origin === void 0 || req.headers.origin === `http://${host}`);
+}
+"""
+
+SUBAGENTS_OLD = 'const subagentsOf = (ctx) => ctx.get("subagents");'
+SUBAGENTS_NEW = 'const subagentsOf = _dsh04SubagentsOf;'
+
+GUARD_OLD = 'if (ctx.webServer.host !== "127.0.0.1") throw new Error("Orchestrator management requires a loopback Web server");'
+GUARD_NEW = ('if (!_dsh04AllowsTrustedManagementHost(ctx)) throw new Error('
+             '"Orchestrator management requires a loopback Web server or a validated --trusted-host entry");')
+
+CHECK_OLD = 'if (!sameOrigin(req, ctx.webServer.port ?? 0)) {'
+CHECK_NEW = 'if (!_dsh04SameOrigin(req, ctx.webServer.port ?? 0, ctx)) {'
+
+BG_OLD = """\t\t}, (error) => {
+\t\t\thealth.set({
+\t\t\t\tstate: "error",
+\t\t\t\tdetail: String(error),
+\t\t\t\tat: now$3()
+\t\t\t});
+\t\t});"""
+BG_NEW = """\t\t}, (error) => {
+\t\t\t_dsh04LogBackgroundError(error);
+\t\t\thealth.set({
+\t\t\t\tstate: "error",
+\t\t\t\tdetail: String(error),
+\t\t\t\tat: now$3()
+\t\t\t});
+\t\t});"""
+
+
+def apply_once(text: str, old: str, new: str, label: str) -> str:
+    count = text.count(old)
+    if count != 1:
+        raise SystemExit(f"expected exactly 1 occurrence of {label}, found {count}")
+    return text.replace(old, new, 1)
+
+
+def main() -> None:
+    s = SRC.read_text(encoding="utf-8")
+    s = apply_once(s, SAME_ORIGIN, "", "sameOrigin definition")
+    s = apply_once(s, SUBAGENTS_OLD, SUBAGENTS_NEW, "subagentsOf definition")
+    s = apply_once(s, GUARD_OLD, GUARD_NEW, "loopback guard")
+    s = apply_once(s, CHECK_OLD, CHECK_NEW, "sameOrigin call")
+    s = apply_once(s, BG_OLD, BG_NEW, "background error handler")
+    if s.startswith(IMPORT_LINE):
+        raise SystemExit("upstream/index.js already contains the compat import")
+    s = IMPORT_LINE + s
+    DST.write_text(s, encoding="utf-8")
+    print(f"built {DST} ({len(s)} chars)")
+
+
+if __name__ == "__main__":
+    main()
