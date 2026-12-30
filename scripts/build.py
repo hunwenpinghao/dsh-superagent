@@ -51,6 +51,13 @@ BG_NEW = """\t\t}, (error) => {
 \t\t\t});
 \t\t});"""
 
+PKG_ROOT_OLD = 'if (JSON.parse(readFileSync(manifest, "utf8")).name === "@reserendipity/dsh-superagent") return cached = directory;'
+PKG_ROOT_NEW = (
+    'const _dsh04ManifestName = JSON.parse(readFileSync(manifest, "utf8")).name;\n'
+    '\t\t\tif (_dsh04ManifestName === "@reserendipity/dsh-superagent" || '
+    '_dsh04ManifestName === "@hunwenpinghao/dsh-superagent") return cached = directory;'
+)
+
 
 def apply_once(text: str, old: str, new: str, label: str) -> str:
     count = text.count(old)
@@ -66,6 +73,7 @@ def main() -> None:
     s = apply_once(s, GUARD_OLD, GUARD_NEW, "loopback guard")
     s = apply_once(s, CHECK_OLD, CHECK_NEW, "sameOrigin call")
     s = apply_once(s, BG_OLD, BG_NEW, "background error handler")
+    s = apply_once(s, PKG_ROOT_OLD, PKG_ROOT_NEW, "packageRoot manifest name")
     if s.startswith(IMPORT_LINE):
         raise SystemExit("upstream/index.js already contains the compat import")
     s = IMPORT_LINE + s
