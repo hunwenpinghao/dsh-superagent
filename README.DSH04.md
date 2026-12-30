@@ -2,6 +2,17 @@
 
 基于 `@reserendipity/dsh-superagent@0.2.10` 的 dsh `0.4.0-rc.1` 适配版。发布包名 `@hunwenpinghao/dsh-superagent`，不改 dsh 本体；上游 MIT 许可与 NOTICE 完整保留。
 
+## 著作权与源仓库
+
+| 层级 | 源仓库 | 著作权 / 许可 | 本包包含的内容 |
+| --- | --- | --- | --- |
+| 直接源码来源 | [ReSerendipity/dsh-superagent](https://github.com/ReSerendipity/dsh-superagent) (`@reserendipity/dsh-superagent@0.2.10`) | ReSerendipity，MIT | `upstream/index.js` 未修改的原始 bundle，以及 `lib/`、`prompts/`、`skills/`、`schema/`、`locale/`、`examples/` 等大部分文件 |
+| 再上游原型 | [deepseek-ai/dsh-superagent-prototype](https://github.com/deepseek-ai/dsh-superagent-prototype) | Copyright (c) 2026 DeepSeek Harness Team，MIT；研究原型，**非 DeepSeek 官方产品** | 领域模型、引擎、Sources、Prompts 与面板设计 |
+| Windows 适配来源 | [Check-mj/dsh-superagent-windows](https://github.com/Check-mj/dsh-superagent-windows) | Check-mj，MIT | 已移除的 `windows-app/` 与 `docs/011–015、017` 的起源，归属记录保留在 `NOTICE` |
+| 本适配版新增 | [hunwenpinghao/dsh-superagent](https://github.com/hunwenpinghao/dsh-superagent) | hunwenpinghao，MIT | `lib/dsh04-compat.js`、`scripts/build.py`、`test/compat.test.mjs`、`README.DSH04.md`，以及 `lib/index.js` 中的 dsh 0.4 兼容改动 |
+
+所有上游版权与 MIT 许可声明原样保留在 [`LICENSE`](LICENSE) 与 [`NOTICE`](NOTICE)；本适配不是 DeepSeek 官方产品。
+
 ## 为什么需要适配
 
 | 不兼容点 | 旧版假设 (0.2.x) | dsh 0.4 实际 | 适配处理 |

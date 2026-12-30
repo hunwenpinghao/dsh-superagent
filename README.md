@@ -1,3 +1,7 @@
+> **本仓库是 dsh 0.4 适配版 `@hunwenpinghao/dsh-superagent`（0.4.0）**，安装与兼容说明见 [README.DSH04.md](README.DSH04.md)；下方为上游原始 README，保留作溯源，其中包名与安装命令均指上游版本。
+>
+> **著作权源仓库**：直接基于 [ReSerendipity/dsh-superagent](https://github.com/ReSerendipity/dsh-superagent)（`@reserendipity/dsh-superagent@0.2.10`，MIT，ReSerendipity）；再上游为 [deepseek-ai/dsh-superagent-prototype](https://github.com/deepseek-ai/dsh-superagent-prototype)（MIT，Copyright (c) 2026 DeepSeek Harness Team，研究原型、非 DeepSeek 官方产品）。本适配新增部分版权归 hunwenpinghao（MIT）。完整归属声明见 [NOTICE](NOTICE)。
+
 # DSH-Superagent
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)

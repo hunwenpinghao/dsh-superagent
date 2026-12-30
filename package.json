@@ -135,6 +135,9 @@
     "targetDshVersion": "0.4.0-rc.1",
     "compatModule": "./lib/dsh04-compat.js",
     "rebuild": "python3 scripts/build.py",
-    "adaptedPackage": "@hunwenpinghao/dsh-superagent"
+    "adaptedPackage": "@hunwenpinghao/dsh-superagent",
+    "upstreamRepository": "https://github.com/ReSerendipity/dsh-superagent",
+    "prototypeRepository": "https://github.com/deepseek-ai/dsh-superagent-prototype",
+    "adaptationRepository": "https://github.com/hunwenpinghao/dsh-superagent"
   }
 }

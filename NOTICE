@@ -66,3 +66,23 @@ This build applies a dsh 0.4.0-rc.1 compatibility layer on top of
 
 All upstream copyright notices and the MIT license are preserved unchanged.
 This is an unofficial, self-hosted adaptation; it is not a DeepSeek product.
+
+Source repositories / 著作权源仓库
+----------------------------------
+
+  * Direct base (verbatim bundle in upstream/index.js and all unmodified
+    plugin assets):
+      https://github.com/ReSerendipity/dsh-superagent
+      @reserendipity/dsh-superagent 0.2.10 — Copyright (c) ReSerendipity, MIT
+  * Original prototype (domain model, engine, sources, prompts, panel):
+      https://github.com/deepseek-ai/dsh-superagent-prototype
+      Copyright (c) 2026 DeepSeek Harness Team, MIT — research prototype,
+      not an official DeepSeek product
+  * Prior Windows port (origin of the removed windows-app/ and docs/011–015、017):
+      https://github.com/Check-mj/dsh-superagent-windows
+      Copyright (c) Check-mj, MIT
+  * This dsh 0.4 adaptation (lib/dsh04-compat.js, scripts/build.py,
+    test/compat.test.mjs, README.DSH04.md, and the compatibility edits in
+    lib/index.js and cordis.patch.yml):
+      https://github.com/hunwenpinghao/dsh-superagent
+      Copyright (c) 2026 hunwenpinghao, MIT
