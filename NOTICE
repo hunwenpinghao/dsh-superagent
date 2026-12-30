@@ -49,7 +49,7 @@ three separate sources, and the split is honest about which parts came from wher
 Maintainer of this adaptation: ReSerendipity (https://github.com/ReSerendipity)
 Prior Windows adaptation, and the origin of windows-app/ (removed 2026-11-07) and docs/011–docs/015、017: Check-mj (https://github.com/Check-mj)
 
-dsh 0.4 adaptation (@hunwenpinghao/dsh-superagent-dsh04 0.4.0)
+dsh 0.4 adaptation (@hunwenpinghao/dsh-superagent 0.4.0)
 ---------------------------------------------------------------
 
 This build applies a dsh 0.4.0-rc.1 compatibility layer on top of

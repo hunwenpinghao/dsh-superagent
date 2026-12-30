@@ -1,5 +1,5 @@
 {
-  "name": "@hunwenpinghao/dsh-superagent-dsh04",
+  "name": "@hunwenpinghao/dsh-superagent",
   "author": {
     "name": "hunwenpinghao",
     "url": "https://github.com/hunwenpinghao"
@@ -97,11 +97,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/hunwenpinghao/dsh-superagent-dsh04.git"
+    "url": "git+https://github.com/hunwenpinghao/dsh-superagent.git"
   },
-  "homepage": "https://github.com/hunwenpinghao/dsh-superagent-dsh04",
+  "homepage": "https://github.com/hunwenpinghao/dsh-superagent",
   "bugs": {
-    "url": "https://github.com/hunwenpinghao/dsh-superagent-dsh04/issues"
+    "url": "https://github.com/hunwenpinghao/dsh-superagent/issues"
   },
   "keywords": [
     "dsh",
@@ -135,6 +135,6 @@
     "targetDshVersion": "0.4.0-rc.1",
     "compatModule": "./lib/dsh04-compat.js",
     "rebuild": "python3 scripts/build.py",
-    "adaptedPackage": "@hunwenpinghao/dsh-superagent-dsh04"
+    "adaptedPackage": "@hunwenpinghao/dsh-superagent"
   }
 }
