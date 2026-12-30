@@ -1,6 +1,18 @@
-> **本仓库是 dsh 0.4 适配版 `@hunwenpinghao/dsh-superagent`（0.4.0）**，安装与兼容说明见 [README.DSH04.md](README.DSH04.md)；下方为上游原始 README，保留作溯源，其中包名与安装命令均指上游版本。
+> **一句话价值**：把 GitHub issue / PR、本机收件目录或飞书群聊事件变成在上下文隔离的 dsh 会话里执行的工单，并把结果自动回贴原处；本仓库是适配 dsh `0.4.0-rc.1` 的发行版 `@hunwenpinghao/dsh-superagent@0.4.0`。
+>
+> 本项目授权 [DSH Plugin](https://dsh-plugin.org/) 收录本仓库，并在该站展示插件信息。
+>
+> **安装命令（dsh 0.4）**：
+>
+> ```bash
+> dsh plugin --profile web add @hunwenpinghao/dsh-superagent
+> ```
+>
+> **兼容与许可**：DSH `>=0.4.0-rc.1 <0.5.0`，Node `^22.19.0 || >=24`，Windows / macOS / Linux；MIT。完整安装与端到端实测记录见 [README.DSH04.md](README.DSH04.md)。
 >
 > **著作权源仓库**：直接基于 [ReSerendipity/dsh-superagent](https://github.com/ReSerendipity/dsh-superagent)（`@reserendipity/dsh-superagent@0.2.10`，MIT，ReSerendipity）；再上游为 [deepseek-ai/dsh-superagent-prototype](https://github.com/deepseek-ai/dsh-superagent-prototype)（MIT，Copyright (c) 2026 DeepSeek Harness Team，研究原型、非 DeepSeek 官方产品）。本适配新增部分版权归 hunwenpinghao（MIT）。完整归属声明见 [NOTICE](NOTICE)。
+>
+> 下方为上游原始 README，保留作溯源，其中包名与安装命令均指上游版本。
 
 # DSH-Superagent
 

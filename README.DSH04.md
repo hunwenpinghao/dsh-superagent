@@ -2,6 +2,10 @@
 
 基于 `@reserendipity/dsh-superagent@0.2.10` 的 dsh `0.4.0-rc.1` 适配版。发布包名 `@hunwenpinghao/dsh-superagent`，不改 dsh 本体；上游 MIT 许可与 NOTICE 完整保留。
 
+本项目授权 [DSH Plugin](https://dsh-plugin.org/) 收录本仓库，并在该站展示插件信息。
+
+**安装命令**：`dsh plugin --profile web add @hunwenpinghao/dsh-superagent`
+
 ## 著作权与源仓库
 
 | 层级 | 源仓库 | 著作权 / 许可 | 本包包含的内容 |
