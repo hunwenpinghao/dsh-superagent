@@ -1,15 +1,19 @@
 #!/usr/bin/env python3
-"""Rebuild lib/index.js for the dsh 0.4 adaptation from pristine upstream bundle.
+"""Rebuild lib/index.js and lib/client.js from pristine upstream bundles.
 
 Usage: python3 scripts/build.py
-Source: upstream/index.js (verbatim @reserendipity/dsh-superagent@0.2.10)
-Output: lib/index.js
+Sources: upstream/index.js, upstream/client.js (verbatim @reserendipity/dsh-superagent@0.2.10)
+Outputs: lib/index.js, lib/client.js
 """
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "upstream" / "index.js"
 DST = ROOT / "lib" / "index.js"
+CLIENT_SRC = ROOT / "upstream" / "client.js"
+CLIENT_DST = ROOT / "lib" / "client.js"
+CLIENT_ID_OLD = '\tid: "@reserendipity/dsh-superagent",'
+CLIENT_ID_NEW = '\tid: "@hunwenpinghao/dsh-superagent",'
 
 IMPORT_LINE = (
     'import { allowsTrustedManagementHost as _dsh04AllowsTrustedManagementHost, '
@@ -79,6 +83,9 @@ def main() -> None:
     s = IMPORT_LINE + s
     DST.write_text(s, encoding="utf-8")
     print(f"built {DST} ({len(s)} chars)")
+    c = apply_once(CLIENT_SRC.read_text(encoding="utf-8"), CLIENT_ID_OLD, CLIENT_ID_NEW, "client module id")
+    CLIENT_DST.write_text(c, encoding="utf-8")
+    print(f"built {CLIENT_DST} ({len(c)} chars)")
 
 
 if __name__ == "__main__":

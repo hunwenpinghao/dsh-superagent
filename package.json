@@ -5,7 +5,7 @@
     "url": "https://github.com/hunwenpinghao"
   },
   "license": "MIT",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "publishConfig": {
     "access": "public",
     "registry": "https://registry.npmjs.org/"
@@ -37,6 +37,7 @@
     "skills",
     "schema",
     "upstream/index.js",
+    "upstream/client.js",
     "scripts/build.py",
     "test/*.mjs",
     "README.DSH04.md"

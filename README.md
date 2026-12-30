@@ -1,4 +1,4 @@
-> **一句话价值**：把 GitHub issue / PR、本机收件目录或飞书群聊事件变成在上下文隔离的 dsh 会话里执行的工单，并把结果自动回贴原处；本仓库是适配 dsh `0.4.0-rc.1` 的发行版 `@hunwenpinghao/dsh-superagent@0.4.0`。
+> **一句话价值**：把 GitHub issue / PR、本机收件目录或飞书群聊事件变成在上下文隔离的 dsh 会话里执行的工单，并把结果自动回贴原处；本仓库是适配 dsh `0.4.0-rc.1` 的发行版 `@hunwenpinghao/dsh-superagent@0.4.1`。
 >
 > 本项目授权 [DSH Plugin](https://dsh-plugin.org/) 收录本仓库，并在该站展示插件信息。
 >

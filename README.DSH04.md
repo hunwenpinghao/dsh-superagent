@@ -1,6 +1,8 @@
-# @hunwenpinghao/dsh-superagent (0.4.0)
+# @hunwenpinghao/dsh-superagent (0.4.1)
 
 基于 `@reserendipity/dsh-superagent@0.2.10` 的 dsh `0.4.0-rc.1` 适配版。发布包名 `@hunwenpinghao/dsh-superagent`，不改 dsh 本体；上游 MIT 许可与 NOTICE 完整保留。
+
+`0.4.1` 修复前端模块 ID 仍为旧包名 `@reserendipity/dsh-superagent` 导致侧边栏「DSH-Superagent」面板不加载的问题；`lib/client.js` 已改由 `upstream/client.js` 重建，ID 与 `@hunwenpinghao/dsh-superagent` 对齐。
 
 本项目授权 [DSH Plugin](https://dsh-plugin.org/) 收录本仓库，并在该站展示插件信息。
 
@@ -25,6 +27,7 @@
 | 后台清理错误 | 无明细 | 抛 `AggregateError: Stopping the background work ... failed`，看不到内部 `TypeError` | `logBackgroundError` 展开 `errors` 输出真实原因 |
 | 管理 API Host 校验 | 强制 `ctx.webServer.host === "127.0.0.1"`，`sameOrigin` 仅接受 loopback | 提供 `--trusted-host` 显式信任外部 authority | `allowsTrustedManagementHost` / `sameOrigin` 接受 loopback 及 `webStartup.trustedHosts`，无需额外反代 |
 | 版本约束 | `engines.dsh >=0.2.1-alpha.2 <0.3.0` | `0.4.0-rc.1` | 更新 `engines` 与 `peerDependencies` |
+| 前端模块 ID | `lib/client.js` 注册 `id: "@reserendipity/dsh-superagent"` | boot manifest 按包名 `@hunwenpinghao/dsh-superagent` 装配客户端模块 | `scripts/build.py` 由 `upstream/client.js` 重建并替换 ID，侧边栏面板恢复 |
 
 ## 文件结构
 
@@ -53,8 +56,8 @@ dsh plugin --profile web add @hunwenpinghao/dsh-superagent
 GitHub 源安装（公开仓库，HTTPS 无需密钥）：
 
 ```bash
-dsh plugin --profile web add https://github.com/hunwenpinghao/dsh-superagent.git#v0.4.0
-# 有 SSH key 时也可用 git@github.com:hunwenpinghao/dsh-superagent.git#v0.4.0
+dsh plugin --profile web add https://github.com/hunwenpinghao/dsh-superagent.git#v0.4.1
+# 有 SSH key 时也可用 git@github.com:hunwenpinghao/dsh-superagent.git#v0.4.1
 ```
 
 本地目录 / tarball 直装：
@@ -62,10 +65,10 @@ dsh plugin --profile web add https://github.com/hunwenpinghao/dsh-superagent.git
 ```bash
 dsh plugin --profile web add file:/path/to/dsh-superagent
 # 或先 npm pack，再安装 .tgz
-dsh plugin --profile web add file:/path/to/hunwenpinghao-dsh-superagent-0.4.0.tgz
+dsh plugin --profile web add file:/path/to/hunwenpinghao-dsh-superagent-0.4.1.tgz
 ```
 
-若使用 dsh 0.4 的 `compatibility.json`，需为 `@hunwenpinghao/dsh-superagent@0.4.0` 保留对应宿主版本条目（原 `@reserendipity/dsh-superagent` 条目需移除，避免 loader id 冲突）。
+若使用 dsh 0.4 的 `compatibility.json`，需为 `@hunwenpinghao/dsh-superagent@0.4.1` 保留对应宿主版本条目（原 `@reserendipity/dsh-superagent` 条目需移除，避免 loader id 冲突）。
 
 启动参数二选一：
 
