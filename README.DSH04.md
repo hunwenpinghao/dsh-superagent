@@ -29,12 +29,13 @@ node --test test/compat.test.mjs
 
 ## 在 dsh profile 中安装
 
-私有 GitHub 托管（推荐，需 SSH key 或 HTTPS token）：
+GitHub 托管安装（公开仓库，HTTPS 无需密钥）：
 
 ```bash
-dsh plugin --profile web add git@github.com:<owner>/dsh-superagent-dsh04.git
+dsh plugin --profile web add https://github.com/hunwenpinghao/dsh-superagent-dsh04.git
 # 或锁定版本
-dsh plugin --profile web add git@github.com:<owner>/dsh-superagent-dsh04.git#v0.3.0-dsh04.1
+dsh plugin --profile web add https://github.com/hunwenpinghao/dsh-superagent-dsh04.git#v0.3.0-dsh04.1
+# 有 SSH key 时也可用 git@github.com:hunwenpinghao/dsh-superagent-dsh04.git
 ```
 
 本地目录 / tarball 直装：

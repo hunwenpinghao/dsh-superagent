@@ -97,11 +97,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ReSerendipity/dsh-superagent.git"
+    "url": "git+https://github.com/hunwenpinghao/dsh-superagent-dsh04.git"
   },
-  "homepage": "https://github.com/ReSerendipity/dsh-superagent",
+  "homepage": "https://github.com/hunwenpinghao/dsh-superagent-dsh04",
   "bugs": {
-    "url": "https://github.com/ReSerendipity/dsh-superagent/issues"
+    "url": "https://github.com/hunwenpinghao/dsh-superagent-dsh04/issues"
   },
   "keywords": [
     "dsh",
