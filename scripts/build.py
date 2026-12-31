@@ -66,6 +66,20 @@ PKG_ROOT_NEW = (
 WORK_TOOLS_OLD = 'const allow = WORK_TOOLS.filter((name) => agent.ctx.tools.get(name, parent));'
 WORK_TOOLS_NEW = 'const allow = [...WORK_TOOLS, ..._dsh04ExtraWorkTools()].filter((name) => agent.ctx.tools.get(name, parent));'
 
+# Upstream binds the Feishu Source only in `mode: github`. Allow it in `mode: local`
+# too, so an inbox-only deployment can consume Feishu without a GitHub repository.
+# When `sources.feishu.config.cli` is unset, resolveFeishuBot returns undefined and
+# local behavior is unchanged.
+LOCAL_FEISHU_OLD = r"""			if (!atLeast || Number(atLeast[1]) * 100 + Number(atLeast[2]) < 228) throw new SetupError("gitUnavailable", { output: version.trim() || "git --version produced nothing" });
+			return this.applyEnvironmentFor(local, settings);"""
+LOCAL_FEISHU_NEW = r"""			if (!atLeast || Number(atLeast[1]) * 100 + Number(atLeast[2]) < 228) throw new SetupError("gitUnavailable", { output: version.trim() || "git --version produced nothing" });
+			const feishu = await resolveFeishuBot(machine, settings.sources.feishu?.config, probe).catch((error) => {
+				if (!(error instanceof SetupError)) throw error;
+				this.feishuProblem = error.problem;
+				context.logger.warn("dsh-superagent leaves Feishu out: %s", error.message);
+			});
+			return this.applyEnvironmentFor(feishu ? { ...local, feishu } : local, settings);"""
+
 
 def apply_once(text: str, old: str, new: str, label: str) -> str:
     count = text.count(old)
@@ -83,6 +97,7 @@ def main() -> None:
     s = apply_once(s, BG_OLD, BG_NEW, "background error handler")
     s = apply_once(s, PKG_ROOT_OLD, PKG_ROOT_NEW, "packageRoot manifest name")
     s = apply_once(s, WORK_TOOLS_OLD, WORK_TOOLS_NEW, "worker tools allow-list")
+    s = apply_once(s, LOCAL_FEISHU_OLD, LOCAL_FEISHU_NEW, "local-mode Feishu setup")
     if s.startswith(IMPORT_LINE):
         raise SystemExit("upstream/index.js already contains the compat import")
     s = IMPORT_LINE + s

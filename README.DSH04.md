@@ -1,6 +1,8 @@
-# @hunwenpinghao/dsh-superagent (0.4.2)
+# @hunwenpinghao/dsh-superagent (0.4.3)
 
 基于 `@reserendipity/dsh-superagent@0.2.10` 的 dsh `0.4.0-rc.1` 适配版。发布包名 `@hunwenpinghao/dsh-superagent`，不改 dsh 本体；上游 MIT 许可与 NOTICE 完整保留。
+
+`0.4.3` 让 `mode: local` 也解析可选的飞书 Source（`sources.feishu.config.cli` 指向 strict-mode bot 的 `lark-cli`），本地 inbox 部署无需 GitHub 仓库即可启用飞书来源；未配置 `cli` 时行为与上游完全一致。
 
 `0.4.2` 修复前端模块 ID 仍为旧包名 `@reserendipity/dsh-superagent` 导致侧边栏「DSH-Superagent」面板不加载的问题；`lib/client.js` 已改由 `upstream/client.js` 重建，ID 与 `@hunwenpinghao/dsh-superagent` 对齐。
 

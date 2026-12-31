@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import {
   allowsTrustedManagementHost,
   extraWorkTools,
@@ -105,4 +106,14 @@ test("extraWorkTools parses and deduplicates operator-admitted MCP tools", () =>
     }),
     ["mcp__twin-agent__twin_status", "mcp__twin-agent__ask_twin"],
   );
+});
+
+test("local-mode setup resolves Feishu Source without requiring GitHub", () => {
+  const src = readFileSync(new URL("../lib/index.js", import.meta.url), "utf8");
+  const start = src.indexOf('if (machine.mode === "local") {');
+  const end = src.indexOf('const ids = instancesOf(settings, "github");', start);
+  assert.ok(start > 0 && end > start);
+  const localBranch = src.slice(start, end);
+  assert.match(localBranch, /resolveFeishuBot\(machine, settings\.sources\.feishu\?\.config, probe\)/);
+  assert.match(localBranch, /applyEnvironmentFor\(feishu \? \{ \.\.\.local, feishu \} : local, settings\)/);
 });
