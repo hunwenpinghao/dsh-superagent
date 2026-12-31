@@ -98,8 +98,8 @@ CLIENT_PATCHES = [
     (
         'const choices = (id) => Object.entries(labels).filter(([option]) => option === id || !rows.some((other) => other[key.key] === option)).sort(byName);',
         'const choices = (id) => Object.entries(labels).filter(([option]) => (option === id || !rows.some((other) => other[key.key] === option)) && '
-        '(!(Array.isArray(botChats) && botChats.length > 0) || option === id || botChats.includes(option))).sort(byName);',
-        'client rows choices bot-only filter',
+        '(!(Array.isArray(botChats) && botChats.length > 0) || option === id || botChats.includes(option)));',
+        'client rows choices keep activity order',
     ),
     (
         'function SourceField({ field, value, saved, fact, onChange, labels, refreshLabels }) {',
@@ -113,7 +113,7 @@ CLIENT_PATCHES = [
         '\t\t\t\t\t\t\t}, option))\n'
         '\t\t\t\t\t\t]\n'
         '\t\t\t\t\t}) : /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Input, {',
-        '\t\t\t\t\t\t\tObject.entries(labels).sort(byName).map(([option, name]) => /* @__PURE__ */ (0, react_jsx_runtime.jsx)("option", {\n'
+        '\t\t\t\t\t\t\tObject.entries(labels).map(([option, name]) => /* @__PURE__ */ (0, react_jsx_runtime.jsx)("option", {\n'
         '\t\t\t\t\t\t\t\tvalue: option,\n'
         '\t\t\t\t\t\t\t\tchildren: Array.isArray(botChats) && botChats.length > 0 && !botChats.includes(option) ? `${name} · ${t("botNotInChat")}` : name\n'
         '\t\t\t\t\t\t\t}, option))\n'

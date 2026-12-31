@@ -1,6 +1,8 @@
-# @hunwenpinghao/dsh-superagent (0.4.4)
+# @hunwenpinghao/dsh-superagent (0.4.5)
 
 基于 `@reserendipity/dsh-superagent@0.2.10` 的 dsh `0.4.0-rc.1` 适配版。发布包名 `@hunwenpinghao/dsh-superagent`，不改 dsh 本体；上游 MIT 许可与 NOTICE 完整保留。
+
+`0.4.5` 让飞书群下拉（「同步来源群」与「接收的群」）按**最近活跃时间倒序**排列：群列表改用 `lark-cli im +chat-list --sort active_time` 拉取，并以你（用户身份）的活跃顺序为准、机器人才有的群排在后面；选择框不再按群名排序，最近用过的群排在最前。
 
 `0.4.4` 为飞书来源新增可选的**用户身份 `lark-cli`**（`sources.feishu.config.userCli`）：指向一个允许用户身份（strict mode `user` 或 `off`）的 `lark-cli` 配置后，「同步来源群」下拉会列出**你所在的所有群**（包括机器人未加入的群），并用「机器人未在群」标出哪些群不能接收消息；选中这类群做成员同步时，会自动改用用户身份读取成员名单。机器人 `cli` 仍是 strict mode `bot` 且只用于收发消息，用户身份 CLI 不会暴露给 worker。没配 `userCli` 时行为不变；消息接收范围仍只覆盖机器人所在群与私聊。
 

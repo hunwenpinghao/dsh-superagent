@@ -75,6 +75,39 @@ test("refreshChatNames stays bot-only without userCli and keeps earlier user cha
   assert.deepEqual(broken.kv.get("source-labels:feishu"), { oc_bot: "twin" });
 });
 
+test("refreshChatNames lists chats most recently active first and asks lark-cli to sort by active_time (0.4.5)", async () => {
+  const { ctx, kv, calls } = feishuCtx({
+    bot: [
+      { chat_id: "oc_botonly", name: "bot only" },
+      { chat_id: "oc_bot", name: "twin" },
+    ],
+    user: [
+      { chat_id: "oc_recent", name: "recent" },
+      { chat_id: "oc_bot", name: "twin" },
+      { chat_id: "oc_old", name: "old" },
+    ],
+  });
+  const names = await refreshChatNames(ctx, new AbortController().signal);
+  assert.deepEqual(Object.keys(names), ["oc_recent", "oc_bot", "oc_old", "oc_botonly"]);
+  assert.deepEqual(Object.keys(kv.get("source-labels:feishu")), ["oc_recent", "oc_bot", "oc_old", "oc_botonly"]);
+  for (const [identity, args] of calls) {
+    assert.equal(identity === "bot" ? args[0] : args[0], "im");
+    const sort = args.indexOf("--sort");
+    assert.ok(sort > 0, `${identity} call passes --sort`);
+    assert.equal(args[sort + 1], "active_time");
+  }
+
+  // When the user read fails, the chats stored earlier keep their activity order and bot-only chats follow.
+  const failing = feishuCtx({
+    bot: [{ chat_id: "oc_bot", name: "twin" }],
+    user: new Error("token expired"),
+    stored: { oc_recent: "recent", oc_bot: "twin", oc_old: "old" },
+    storedBotChats: ["oc_bot"],
+  });
+  const kept = await refreshChatNames(failing.ctx, new AbortController().signal);
+  assert.deepEqual(Object.keys(kept), ["oc_recent", "oc_old", "oc_bot"]);
+});
+
 test("Commands.larkUser adds --as user while keeping bot identity for lark", async () => {
   const dir = mkdtempSync(join(tmpdir(), "sa-lark-"));
   const log = join(dir, "argv.txt");

@@ -136,3 +136,13 @@ test("settings view and panel expose bot chat membership and the user lark-cli (
   assert.match(poll, /resolveFeishuUserCli/);
   assert.match(poll, /feishuUserCliBotOnly/);
 });
+
+test("chat dropdowns follow the stored activity order instead of sorting by name (0.4.5)", () => {
+  const client = readFileSync(new URL("../lib/client.js", import.meta.url), "utf8");
+  const feishu = readFileSync(new URL("../lib/feishu-CGuZ277u.js", import.meta.url), "utf8");
+  assert.doesNotMatch(client, /Object\.entries\(labels\)\.sort\(byName\)/);
+  assert.match(client, /Object\.entries\(labels\)\.map\(\(\[option, name\]\)/);
+  assert.match(client, /const choices = \(id\) => Object\.entries\(labels\)\.filter\(/);
+  assert.doesNotMatch(client, /botChats\.includes\(option\)\)\)\.sort\(byName\)/);
+  assert.equal((feishu.match(/"--sort",\s*"active_time"/g) ?? []).length, 2);
+});
