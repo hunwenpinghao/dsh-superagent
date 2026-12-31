@@ -117,3 +117,22 @@ test("local-mode setup resolves Feishu Source without requiring GitHub", () => {
   assert.match(localBranch, /resolveFeishuBot\(machine, settings\.sources\.feishu\?\.config, probe\)/);
   assert.match(localBranch, /applyEnvironmentFor\(feishu \? \{ \.\.\.local, feishu \} : local, settings\)/);
 });
+
+test("settings view and panel expose bot chat membership and the user lark-cli (0.4.4)", () => {
+  const index = readFileSync(new URL("../lib/index.js", import.meta.url), "utf8");
+  const client = readFileSync(new URL("../lib/client.js", import.meta.url), "utf8");
+  const feishu = readFileSync(new URL("../lib/feishu-CGuZ277u.js", import.meta.url), "utf8");
+  const poll = readFileSync(new URL("../lib/poll-3NBiwq9w.js", import.meta.url), "utf8");
+  assert.match(index, /botChats: store\.get\(KV\.sources\.botChats\(instance\.id\)\) \?\? \[\]/);
+  assert.match(client, /botNotInChat:/);
+  assert.match(client, /botChats: source\.botChats/);
+  assert.match(client, /botChats\.includes\(option\)/);
+  assert.match(client, /feishuUserCliBotOnly:/);
+  assert.match(feishu, /larkUser\(members\)/);
+  assert.match(feishu, /error\.code !== 232011/);
+  assert.match(feishu, /key: "userCli"/);
+  assert.match(feishu, /userChats|commands\.larkUser\(\[\s*"im",\s*"\+chat-list"/);
+  assert.match(poll, /async larkUser\(args, cwd\)/);
+  assert.match(poll, /resolveFeishuUserCli/);
+  assert.match(poll, /feishuUserCliBotOnly/);
+});

@@ -81,6 +81,126 @@ LOCAL_FEISHU_NEW = r"""			if (!atLeast || Number(atLeast[1]) * 100 + Number(atLe
 			return this.applyEnvironmentFor(feishu ? { ...local, feishu } : local, settings);"""
 
 
+# 0.4.4: expose the chat IDs the bot has joined so the Feishu settings panel can tell the operator's chats
+# (user voice) from chats that receive messages (bot), and annotate choices accordingly.
+BOT_CHATS_OLD = '\t\t\t\tlabels: store.get(KV.sources.labels(instance.id)) ?? {},\n'
+BOT_CHATS_NEW = (
+    BOT_CHATS_OLD
+    + '\t\t\t\tbotChats: store.get(KV.sources.botChats(instance.id)) ?? [],\n'
+)
+
+CLIENT_PATCHES = [
+    (
+        'function RowsField({ field, value, saved, onChange, labels, refreshLabels }) {',
+        'function RowsField({ field, value, saved, onChange, labels, refreshLabels, botChats }) {',
+        'client RowsField botChats prop',
+    ),
+    (
+        'const choices = (id) => Object.entries(labels).filter(([option]) => option === id || !rows.some((other) => other[key.key] === option)).sort(byName);',
+        'const choices = (id) => Object.entries(labels).filter(([option]) => (option === id || !rows.some((other) => other[key.key] === option)) && '
+        '(!(Array.isArray(botChats) && botChats.length > 0) || option === id || botChats.includes(option))).sort(byName);',
+        'client rows choices bot-only filter',
+    ),
+    (
+        'function SourceField({ field, value, saved, fact, onChange, labels, refreshLabels }) {',
+        'function SourceField({ field, value, saved, fact, onChange, labels, refreshLabels, botChats }) {',
+        'client SourceField botChats prop',
+    ),
+    (
+        '\t\t\t\t\t\t\tObject.entries(labels).sort(byName).map(([option, name]) => /* @__PURE__ */ (0, react_jsx_runtime.jsx)("option", {\n'
+        '\t\t\t\t\t\t\t\tvalue: option,\n'
+        '\t\t\t\t\t\t\t\tchildren: name\n'
+        '\t\t\t\t\t\t\t}, option))\n'
+        '\t\t\t\t\t\t]\n'
+        '\t\t\t\t\t}) : /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Input, {',
+        '\t\t\t\t\t\t\tObject.entries(labels).sort(byName).map(([option, name]) => /* @__PURE__ */ (0, react_jsx_runtime.jsx)("option", {\n'
+        '\t\t\t\t\t\t\t\tvalue: option,\n'
+        '\t\t\t\t\t\t\t\tchildren: Array.isArray(botChats) && botChats.length > 0 && !botChats.includes(option) ? `${name} · ${t("botNotInChat")}` : name\n'
+        '\t\t\t\t\t\t\t}, option))\n'
+        '\t\t\t\t\t\t]\n'
+        '\t\t\t\t\t}) : /* @__PURE__ */ (0, react_jsx_runtime.jsx)(Input, {',
+        'client choose select bot-not-in-chat suffix',
+    ),
+    (
+        '\t\t\t\tcase "rows": return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(RowsField, {\n'
+        '\t\t\t\t\tfield,\n'
+        '\t\t\t\t\tvalue,\n'
+        '\t\t\t\t\tsaved,\n'
+        '\t\t\t\t\tonChange,\n'
+        '\t\t\t\t\tlabels,\n'
+        '\t\t\t\t\trefreshLabels\n'
+        '\t\t\t\t});',
+        '\t\t\t\tcase "rows": return /* @__PURE__ */ (0, react_jsx_runtime.jsx)(RowsField, {\n'
+        '\t\t\t\t\tfield,\n'
+        '\t\t\t\t\tvalue,\n'
+        '\t\t\t\t\tsaved,\n'
+        '\t\t\t\t\tonChange,\n'
+        '\t\t\t\t\tlabels,\n'
+        '\t\t\t\t\trefreshLabels,\n'
+        '\t\t\t\t\tbotChats\n'
+        '\t\t\t\t});',
+        'client rows dispatch botChats',
+    ),
+    (
+        '\t\t\t\t\t\tpolicy.fields.map((field) => /* @__PURE__ */ (0, react_jsx_runtime.jsx)(SourceField, {\n'
+        '\t\t\t\t\t\t\tfield,\n'
+        '\t\t\t\t\t\t\tvalue: part[field.key],\n'
+        '\t\t\t\t\t\t\tsaved: saved[field.key],\n'
+        '\t\t\t\t\t\t\tfact: void 0,\n'
+        '\t\t\t\t\t\t\tlabels: source.labels,\n',
+        '\t\t\t\t\t\tpolicy.fields.map((field) => /* @__PURE__ */ (0, react_jsx_runtime.jsx)(SourceField, {\n'
+        '\t\t\t\t\t\t\tfield,\n'
+        '\t\t\t\t\t\t\tvalue: part[field.key],\n'
+        '\t\t\t\t\t\t\tsaved: saved[field.key],\n'
+        '\t\t\t\t\t\t\tfact: void 0,\n'
+        '\t\t\t\t\t\t\tlabels: source.labels,\n'
+        '\t\t\t\t\t\t\tbotChats: source.botChats,\n',
+        'client policy SourceField botChats',
+    ),
+    (
+        '\t\t\tconst field = (spec) => /* @__PURE__ */ (0, react_jsx_runtime.jsx)(SourceField, {\n'
+        '\t\t\t\tfield: spec,\n'
+        '\t\t\t\tvalue: value.config[spec.key],\n'
+        '\t\t\t\tsaved: saved.config[spec.key],\n'
+        '\t\t\t\tlabels: source.labels,\n'
+        '\t\t\t\trefreshLabels,\n',
+        '\t\t\tconst field = (spec) => /* @__PURE__ */ (0, react_jsx_runtime.jsx)(SourceField, {\n'
+        '\t\t\t\tfield: spec,\n'
+        '\t\t\t\tvalue: value.config[spec.key],\n'
+        '\t\t\t\tsaved: saved.config[spec.key],\n'
+        '\t\t\t\tlabels: source.labels,\n'
+        '\t\t\t\tbotChats: source.botChats,\n'
+        '\t\t\t\trefreshLabels,\n',
+        'client SourceCard field botChats',
+    ),
+    (
+        '\t\t\tlabelsAdded: ["列表已更新，新增：{names}", "List updated, added: {names}"],',
+        '\t\t\tbotNotInChat: ["机器人未在群", "Bot not in chat"],\n'
+        '\t\t\tlabelsAdded: ["列表已更新，新增：{names}", "List updated, added: {names}"],',
+        'client botNotInChat text',
+    ),
+    (
+        '\t\t\tfeishuNoBot: ["feishu", "The Feishu bot API did not return the bot\'s open_id."]\n\t\t};',
+        '\t\t\tfeishuNoBot: ["feishu", "The Feishu bot API did not return the bot\'s open_id."],\n'
+        '\t\t\tfeishuUserCliFailed: ["feishu", "The user-identity lark-cli does not work."],\n'
+        '\t\t\tfeishuUserNoApp: ["feishu", "auth status of the user-identity lark-cli did not report the app."],\n'
+        '\t\t\tfeishuUserNotReady: ["feishu", "The user identity of the user-identity lark-cli is {status}; sign in to that lark-cli configuration with a user account."],\n'
+        '\t\t\tfeishuUserCliBotOnly: ["feishu", "The user-identity lark-cli is restricted to strict mode {mode}; it must allow the user identity (strict mode user or off)."]\n'
+        '\t\t};',
+        'client SETUP_PROBLEMS user cli entries',
+    ),
+    (
+        '\t\t\t"setup.feishuNoBot": ["飞书机器人接口没有返回机器人的 open_id。", SETUP_PROBLEMS.feishuNoBot[1]],',
+        '\t\t\t"setup.feishuNoBot": ["飞书机器人接口没有返回机器人的 open_id。", SETUP_PROBLEMS.feishuNoBot[1]],\n'
+        '\t\t\t"setup.feishuUserCliFailed": ["用户身份的 lark-cli 不可用。", SETUP_PROBLEMS.feishuUserCliFailed[1]],\n'
+        '\t\t\t"setup.feishuUserNoApp": ["用户身份的 lark-cli 的 auth status 没有报告应用。", SETUP_PROBLEMS.feishuUserNoApp[1]],\n'
+        '\t\t\t"setup.feishuUserNotReady": ["用户身份的 lark-cli 的用户身份状态是 {status}；在该 lark-cli 配置里登录飞书用户。", SETUP_PROBLEMS.feishuUserNotReady[1]],\n'
+        '\t\t\t"setup.feishuUserCliBotOnly": ["用户身份的 lark-cli 限制为 strict mode {mode}；它必须允许用户身份（strict mode user 或 off）。", SETUP_PROBLEMS.feishuUserCliBotOnly[1]],',
+        'client zh setup.feishuUser* texts',
+    ),
+]
+
+
 def apply_once(text: str, old: str, new: str, label: str) -> str:
     count = text.count(old)
     if count != 1:
@@ -98,12 +218,15 @@ def main() -> None:
     s = apply_once(s, PKG_ROOT_OLD, PKG_ROOT_NEW, "packageRoot manifest name")
     s = apply_once(s, WORK_TOOLS_OLD, WORK_TOOLS_NEW, "worker tools allow-list")
     s = apply_once(s, LOCAL_FEISHU_OLD, LOCAL_FEISHU_NEW, "local-mode Feishu setup")
+    s = apply_once(s, BOT_CHATS_OLD, BOT_CHATS_NEW, "settings view bot chats")
     if s.startswith(IMPORT_LINE):
         raise SystemExit("upstream/index.js already contains the compat import")
     s = IMPORT_LINE + s
     DST.write_text(s, encoding="utf-8")
     print(f"built {DST} ({len(s)} chars)")
     c = apply_once(CLIENT_SRC.read_text(encoding="utf-8"), CLIENT_ID_OLD, CLIENT_ID_NEW, "client module id")
+    for old, new, label in CLIENT_PATCHES:
+        c = apply_once(c, old, new, label)
     CLIENT_DST.write_text(c, encoding="utf-8")
     print(f"built {CLIENT_DST} ({len(c)} chars)")
 

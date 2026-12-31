@@ -5,7 +5,7 @@
     "url": "https://github.com/hunwenpinghao"
   },
   "license": "MIT",
-  "version": "0.4.3",
+  "version": "0.4.4",
   "publishConfig": {
     "access": "public",
     "registry": "https://registry.npmjs.org/"
@@ -64,6 +64,7 @@
     "build:dsh04": "python3 scripts/build.py",
     "test": "node --test test/compat.test.mjs",
     "test:compat": "node --test test/compat.test.mjs",
+    "test:feishu": "node --test test/feishu-usercli.test.mjs",
     "check": "node --check lib/index.js && node --check lib/dsh04-compat.js && node --test test/compat.test.mjs",
     "prepack": "node --check lib/index.js && node --test test/compat.test.mjs"
   },
